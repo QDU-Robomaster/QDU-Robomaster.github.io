@@ -17,13 +17,13 @@ STM32 编译环境按 XRobot 官方 STM32 环境配置处理；MC02 工程初始
 ```bash
 git clone --recursive https://github.com/QDU-Robomaster/bsp-dev-mc02.git
 cd bsp-dev-mc02
-pip install xrobot==1.0.0 libxr==6.0.0
+pip install xrobot==1.0.1 libxr==6.0.1
 xrobot setup
 cmake --preset Debug
 cmake --build --preset Debug
 ```
 
-`xrobot setup` 按 `xrobot.lock` 中的提交检出模块、检查配置并生成 `User/xrobot_main.hpp`。在 CubeMX 中修改并重新生成代码后，运行 `libxr stm32 setup` 更新 `User/app_main.cpp`、`User/app_main.h`、`User/flash_map.hpp`、`User/libxr_config.yaml` 和 `cmake/LibXR.CMake`，`User Code` 区域保留。
+`xrobot` 与 `libxr` 的版本记录在 `Modules/modules.yaml` 的 `xrobot:` 和 `User/libxr_config.yaml` 的 `generator:` 中。`xrobot setup` 按 `xrobot.lock` 中的提交检出模块、检查配置并生成 `User/xrobot_main.hpp`。在 CubeMX 中修改并重新生成代码后，运行 `libxr stm32 setup` 更新 `User/app_main.cpp`、`User/app_main.h`、`User/flash_map.hpp`、`User/libxr_config.yaml` 和 `cmake/LibXR.CMake`，`User Code` 区域保留。
 
 ## 与 `bsp-dev-c` 的差异
 

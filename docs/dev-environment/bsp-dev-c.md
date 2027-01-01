@@ -17,7 +17,7 @@ STM32 编译环境按 XRobot 官方 STM32 环境配置处理；队内工程初�
 ```bash
 git clone --recursive https://github.com/QDU-Robomaster/bsp-dev-c.git
 cd bsp-dev-c
-pip install xrobot==1.0.0 libxr==6.0.0
+pip install xrobot==1.0.1 libxr==6.0.1
 xrobot setup
 ```
 
