@@ -134,11 +134,11 @@ http://127.0.0.1:8080/
 
 ## Linux 原生
 
-Linux 不使用 Docker 时，准备好 Webots、OpenCV C++、OpenVINO、CMake、Ninja 和 XRobot 后直接构建：
+Linux 不使用 Docker 时，准备好 Webots、OpenCV C++、OpenVINO、CMake 和 Ninja。按 `Modules/modules.yaml` 的 `xrobot:` 安装 XRobot。
 
 ```bash
 git submodule update --init --recursive
-pip install xrobot==1.0.0
+pip install xrobot==1.0.1
 xrobot setup
 
 cmake -S . -B build/debug -G Ninja \

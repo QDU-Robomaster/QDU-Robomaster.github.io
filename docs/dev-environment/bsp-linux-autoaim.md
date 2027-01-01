@@ -13,13 +13,13 @@ sidebar_position: 4
 
 ```bash
 git submodule update --init --recursive
-pip install xrobot==1.0.0
+pip install xrobot==1.0.1
 xrobot setup
 apt-get update
 apt-get install -y --no-install-recommends libgpiod-dev
 ```
 
-`xrobot==1.0.0` 与 `Modules/modules.yaml` 的 `xrobot:` 一致。`xrobot setup` 按 `xrobot.lock` 中的提交检出 `Modules/`、检查所有配置并生成 `User/xrobot_main.hpp`。HailoRT 或 OpenVINO 不在 CMake 默认搜索路径时，设置 `HailoRT_DIR`、`OpenVINO_DIR` 或 `CMAKE_PREFIX_PATH`。
+`xrobot==1.0.1` 与 `Modules/modules.yaml` 的 `xrobot:` 一致。`xrobot setup` 按 `xrobot.lock` 中的提交检出 `Modules/`、检查所有配置并生成 `User/xrobot_main.hpp`。HailoRT 或 OpenVINO 不在 CMake 默认搜索路径时，设置 `HailoRT_DIR`、`OpenVINO_DIR` 或 `CMAKE_PREFIX_PATH`。
 
 ## 构建
 
@@ -28,9 +28,9 @@ apt-get install -y --no-install-recommends libgpiod-dev
 | 运行配置 | 用途 |
 | --- | --- |
 | `User/xrobot.yaml` | 默认配置，完整自瞄链路 |
-| `User/RunConfig/hik.yaml` | 实机 Hik 配置 |
+| `User/RunConfig/scnu_orin_nx.yaml` | Orin NX 自瞄配置 |
+| `User/RunConfig/scnu_xavier_nx.yaml` | Xavier NX 自瞄配置 |
 | `User/RunConfig/sentry.yaml` | 哨兵配置 |
-| `User/RunConfig/vision_capture.yaml` | 同步采集与标定数据 |
 
 ```bash
 xrobot gen -c User/RunConfig/<name>.yaml
@@ -43,6 +43,6 @@ cmake --build --preset debug --target rm_auto_aim
 ## 本地硬件运行补充
 
 1. Hik SDK 已安装并能被动态链接器找到。
-2. HailoRT 或 OpenVINO runtime 能被 CMake 和运行时找到；`User/xrobot.yaml`、`hik.yaml` 和 `sentry.yaml` 的 `INT16_HEAD_L` 使用 HailoRT。
-3. 相机、串口、topic 名称和 `User/RunConfig/hik.yaml` 一致。
-4. 手眼外参写在 `User/RunConfig/hik.yaml` 的 `ArmorTracker.cfg.extrinsic.camera_mount_to_body`；`User/xrobot.yaml` 和 `User/RunConfig/sentry.yaml` 使用各自文件中的同名字段。
+2. 构建时能找到所选配置需要的推理库。`User/xrobot.yaml` 使用 HailoRT，`sentry.yaml` 使用 OpenVINO，Orin NX 和 Xavier NX 配置使用 TensorRT。
+3. 按所选运行配置核对相机、串口和 topic 名称。
+4. 手眼外参填在所选配置的 `ArmorTracker` 模块中，字段为 `mount_rotation_wxyz` 和 `mount_translation`。
